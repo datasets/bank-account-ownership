@@ -181,7 +181,7 @@
     {
       "name": "waves",
       "title": "Four in five adults worldwide now have an account, up from half in 2011",
-      "description": "Share of adults with a bank or mobile-money account, Global Findex survey waves 2011-2024, for the world and by income group (World Bank).",
+      "description": "Share of adults with a bank or mobile-money account, Global Findex survey waves 2011-2024, for the world and by income group (World Bank). 2011 counts bank accounts only; mobile money is included from 2014.",
       "resources": [
         "accounts"
       ],
