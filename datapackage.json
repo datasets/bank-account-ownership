@@ -1,0 +1,282 @@
+{
+  "name": "bank-account-ownership",
+  "title": "Bank and mobile money account ownership",
+  "description": "The share of adults with a bank or mobile-money account in 162 economies, from the World Bank's Global Findex surveys since 2011, by sex, income, age and more. Worldwide it rose from 51% in 2011 to 79% in 2024; in India from 35% to 89%.",
+  "keywords": [
+    "bank account ownership",
+    "financial inclusion",
+    "global findex",
+    "mobile money",
+    "unbanked adults",
+    "world bank findex"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0. Source: World Bank, Global Findex Database (Data360).",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "World Bank Data360, Global Findex Database, account ownership (WB_FINDEX_ACCOUNT_T_D)",
+      "path": "https://data360.worldbank.org/en/dataset/WB_FINDEX"
+    },
+    {
+      "title": "World Bank country API (names, regions, income groups)",
+      "path": "https://api.worldbank.org/v2/country?format=json&per_page=400"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 1200,
+    "gate": {
+      "resources": {
+        "accounts": {
+          "minRows": 750,
+          "key": [
+            "iso3",
+            "year"
+          ]
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/bank-account-ownership.csv",
+      "name": "accounts",
+      "title": "Account ownership by economy, survey year and group",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "iso3",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Survey year (Findex waves: 2011, 2014, 2017, 2021, 2024; some economies surveyed in 2022)."
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "World Bank economy code (ISO 3166-1 alpha-3, with exceptions such as XKX Kosovo) or aggregate code (WLD, HIC, LMY, ...)."
+          },
+          {
+            "name": "economy",
+            "type": "string",
+            "description": "Economy or aggregate, as the World Bank names it."
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "economy or aggregate.",
+            "constraints": {
+              "enum": [
+                "economy",
+                "aggregate"
+              ]
+            }
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "World Bank region (today's classification)."
+          },
+          {
+            "name": "income_group",
+            "type": "string",
+            "description": "World Bank income group (today's classification)."
+          },
+          {
+            "name": "account_pct",
+            "type": "number",
+            "description": "Adults (15+) with an account at a financial institution or personal mobile-money use in the past year (2011: financial-institution accounts only), percent, all adults.",
+            "unit": "percent"
+          },
+          {
+            "name": "women_pct",
+            "type": "number",
+            "description": "Adults (15+) with an account at a financial institution or personal mobile-money use in the past year (2011: financial-institution accounts only), percent, women.",
+            "unit": "percent"
+          },
+          {
+            "name": "men_pct",
+            "type": "number",
+            "description": "Adults (15+) with an account at a financial institution or personal mobile-money use in the past year (2011: financial-institution accounts only), percent, men.",
+            "unit": "percent"
+          },
+          {
+            "name": "poorest_40_pct",
+            "type": "number",
+            "description": "Adults (15+) with an account at a financial institution or personal mobile-money use in the past year (2011: financial-institution accounts only), percent, poorest 40% of households by income.",
+            "unit": "percent"
+          },
+          {
+            "name": "richest_60_pct",
+            "type": "number",
+            "description": "Adults (15+) with an account at a financial institution or personal mobile-money use in the past year (2011: financial-institution accounts only), percent, richest 60%.",
+            "unit": "percent"
+          },
+          {
+            "name": "age_15_24_pct",
+            "type": "number",
+            "description": "Adults (15+) with an account at a financial institution or personal mobile-money use in the past year (2011: financial-institution accounts only), percent, aged 15-24.",
+            "unit": "percent"
+          },
+          {
+            "name": "age_25_plus_pct",
+            "type": "number",
+            "description": "Adults (15+) with an account at a financial institution or personal mobile-money use in the past year (2011: financial-institution accounts only), percent, aged 25 and over.",
+            "unit": "percent"
+          },
+          {
+            "name": "rural_pct",
+            "type": "number",
+            "description": "Adults (15+) with an account at a financial institution or personal mobile-money use in the past year (2011: financial-institution accounts only), percent, rural.",
+            "unit": "percent"
+          },
+          {
+            "name": "urban_pct",
+            "type": "number",
+            "description": "Adults (15+) with an account at a financial institution or personal mobile-money use in the past year (2011: financial-institution accounts only), percent, urban.",
+            "unit": "percent"
+          },
+          {
+            "name": "in_work_pct",
+            "type": "number",
+            "description": "Adults (15+) with an account at a financial institution or personal mobile-money use in the past year (2011: financial-institution accounts only), percent, in the labour force.",
+            "unit": "percent"
+          },
+          {
+            "name": "out_of_work_pct",
+            "type": "number",
+            "description": "Adults (15+) with an account at a financial institution or personal mobile-money use in the past year (2011: financial-institution accounts only), percent, out of the labour force.",
+            "unit": "percent"
+          },
+          {
+            "name": "primary_or_less_pct",
+            "type": "number",
+            "description": "Adults (15+) with an account at a financial institution or personal mobile-money use in the past year (2011: financial-institution accounts only), percent, primary education or less.",
+            "unit": "percent"
+          },
+          {
+            "name": "secondary_or_more_pct",
+            "type": "number",
+            "description": "Adults (15+) with an account at a financial institution or personal mobile-money use in the past year (2011: financial-institution accounts only), percent, secondary education or more.",
+            "unit": "percent"
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "waves",
+      "title": "Four in five adults worldwide now have an account, up from half in 2011",
+      "description": "Share of adults with a bank or mobile-money account, Global Findex survey waves 2011-2024, for the world and by income group (World Bank).",
+      "resources": [
+        "accounts"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": {
+              "field": "iso3",
+              "oneOf": [
+                "WLD",
+                "HIC",
+                "UMC",
+                "LMC",
+                "LIC"
+              ]
+            }
+          },
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "y"
+          },
+          {
+            "calculate": "toNumber(datum.account_pct)",
+            "as": "p"
+          },
+          {
+            "calculate": "{'WLD':'World','HIC':'High income','UMC':'Upper middle income','LMC':'Lower middle income','LIC':'Low income'}[datum.iso3]",
+            "as": "label"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2,
+          "point": {
+            "size": 30
+          }
+        },
+        "encoding": {
+          "x": {
+            "field": "y",
+            "type": "ordinal",
+            "title": null
+          },
+          "y": {
+            "field": "p",
+            "type": "quantitative",
+            "title": "Adults with an account (%)",
+            "scale": {
+              "domain": [
+                0,
+                100
+              ]
+            }
+          },
+          "color": {
+            "field": "label",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "High income",
+              "Upper middle income",
+              "World",
+              "Lower middle income",
+              "Low income"
+            ],
+            "scale": {
+              "range": [
+                "#9ca3af",
+                "#2563eb",
+                "#111827",
+                "#7c3aed",
+                "#b91c1c"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "label",
+              "title": "Group"
+            },
+            {
+              "field": "y",
+              "title": "Year"
+            },
+            {
+              "field": "p",
+              "title": "%",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
