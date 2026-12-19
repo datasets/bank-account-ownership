@@ -1,4 +1,4 @@
-The share of adults with a bank or mobile-money account in 162 economies, from the World Bank's Global Findex surveys since 2011, by sex, income, age and more. Worldwide it rose from 51% in 2011 to 79% in 2024; in India from 35% to 89%. Updated annually (checked monthly; the surveys come about every three years).
+Four in five adults worldwide (79%) had a bank or mobile-money account in 2024, up from half (51%) in 2011; in India the share rose from 35% to 89%. Account ownership in 162 economies from the World Bank's Global Findex surveys since 2011, by sex, income, age and more. Updated annually (checked monthly; the surveys come about every three years).
 
 ## What stands out
 
